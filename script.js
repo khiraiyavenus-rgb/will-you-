@@ -145,7 +145,7 @@ You mean the world to me. 💕`;
         if (i < text.length) {
             letterText.textContent += text.charAt(i);
             i++;
-            setTimeout(type, 10);
+            setTimeout(type, 30);
         }
     }
 
@@ -573,3 +573,4 @@ function handleSwipe() {
 }
 
 console.log('💕 Website loaded successfully! Enjoy the journey! 💕');
+
