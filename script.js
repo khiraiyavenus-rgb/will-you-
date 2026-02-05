@@ -6,8 +6,8 @@ let matchedPairs = 0;
 let moves = 0;
 let gameTimer;
 let seconds = 0;
-let puzzleTiles = [1, 2, 3, 4, 5, 6, 7, 8, 0];
 let letterOpened = false;
+
 let musicPlaying = false;
 
 // Initialize on page load
@@ -34,7 +34,7 @@ function createParticles() {
         particle.style.animationDelay = Math.random() * 5 + 's';
         container.appendChild(particle);
     }
-    
+
     // Add CSS animation
     if (!document.querySelector('#particle-animation')) {
         const style = document.createElement('style');
@@ -64,7 +64,7 @@ function initMusicToggle() {
 function createFloatingHearts() {
     const container = document.getElementById('animatedHearts');
     const emojis = ['💕', '💖', '💗', '💝', '💘', '❤️', '💓', '💞', '🥰', '😍'];
-    
+
     setInterval(() => {
         const emoji = document.createElement('div');
         emoji.className = 'floating-emoji';
@@ -72,7 +72,7 @@ function createFloatingHearts() {
         emoji.style.left = Math.random() * 100 + '%';
         emoji.style.animationDuration = (3 + Math.random() * 2) + 's';
         container.appendChild(emoji);
-        
+
         setTimeout(() => emoji.remove(), 5000);
     }, 600);
 }
@@ -82,14 +82,11 @@ function changePage(pageId) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.getElementById(pageId).classList.add('active');
     window.scrollTo(0, 0);
-    
+
     // Page-specific initialization
-    switch(pageId) {
+    switch (pageId) {
         case 'memory-game':
             initMemoryGame();
-            break;
-        case 'puzzle':
-            initPuzzle();
             break;
         case 'celebration':
             createConfetti();
@@ -108,31 +105,33 @@ function changePage(pageId) {
 function openEnvelope() {
     if (letterOpened) return;
     letterOpened = true;
-    
+
     const envelope = document.getElementById('envelope');
     const letterContent = document.getElementById('letterContent');
     const navButtons = document.getElementById('letterNavButtons');
-    
+
     envelope.classList.add('open');
-    
+
     setTimeout(() => {
         letterContent.classList.add('show');
         typeWriter();
     }, 800);
-    
+
     setTimeout(() => {
         navButtons.style.display = 'flex';
     }, 8000);
 }
 
 function typeWriter() {
-    const text = `My Dearest Love,
+    const text = `My Golu Molu 😚,
 
-Every day with you feels like a beautiful dream that I never want to end. Your smile brightens my darkest days, and your laughter is the sweetest melody I've ever heard.
+Every day with you feels like a beautiful dream that I never want to end. Even with the distance your always make the time on my lunch for call and that too when everyone around (my risk taker😘).
 
-I love the way you understand me without words, how you make ordinary moments feel extraordinary, and how you've become my favorite part of every day.
+I don't know how you understand me without words and sometimes even without seeing, how you make ordinary moments feel extraordinary, and how you've become my favorite part of every day now I can't imagine my day without you.
 
-You are my best friend, my confidant, my everything. I promise to cherish you, support your dreams, and love you with all my heart.
+You are my best friend, my movie partner, my late night companion. I promise to cherish you, support your dreams, and love you with all my heart.
+
+I want to make journies you with being your travel partner cover the miles create memories make the albums do lots of adventures and fun. 
 
 This journey with you is just beginning, and I can't wait to create a lifetime of beautiful memories together.
 
@@ -141,15 +140,15 @@ You mean the world to me. 💕`;
     let i = 0;
     const letterText = document.getElementById('letterText');
     letterText.textContent = '';
-    
+
     function type() {
         if (i < text.length) {
             letterText.textContent += text.charAt(i);
             i++;
-            setTimeout(type, 50);
+            setTimeout(type, 10);
         }
     }
-    
+
     type();
 }
 
@@ -157,7 +156,7 @@ You mean the world to me. 💕`;
 function setupCarouselDots() {
     const dotsContainer = document.getElementById('carouselDots');
     if (!dotsContainer) return;
-    
+
     for (let i = 0; i < 6; i++) {
         const dot = document.createElement('div');
         dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
@@ -182,11 +181,11 @@ function prevSlide() {
 function updateCarousel() {
     const slides = document.querySelectorAll('.carousel-slide');
     const dots = document.querySelectorAll('.carousel-dot');
-    
+
     slides.forEach((slide, i) => {
         slide.classList.toggle('active', i === currentSlide);
     });
-    
+
     dots.forEach((dot, i) => {
         dot.classList.toggle('active', i === currentSlide);
     });
@@ -209,11 +208,11 @@ function initMemoryGame() {
     matchedPairs = 0;
     moves = 0;
     seconds = 0;
-    
+
     document.getElementById('moves').textContent = '0';
     document.getElementById('matches').textContent = '0/8';
     document.getElementById('timer').textContent = '0:00';
-    
+
     if (gameTimer) clearInterval(gameTimer);
     gameTimer = setInterval(() => {
         seconds++;
@@ -221,7 +220,7 @@ function initMemoryGame() {
         const secs = seconds % 60;
         document.getElementById('timer').textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
     }, 1000);
-    
+
     memoryCards.forEach((emoji, index) => {
         const card = document.createElement('div');
         card.className = 'memory-card';
@@ -235,26 +234,26 @@ function initMemoryGame() {
 
 function flipCard(card) {
     if (flippedCards.length >= 2 || card.classList.contains('matched') || card.classList.contains('flipped')) return;
-    
+
     card.textContent = card.dataset.emoji;
     card.classList.add('flipped');
     flippedCards.push(card);
-    
+
     if (flippedCards.length === 2) {
         moves++;
         document.getElementById('moves').textContent = moves;
-        
+
         setTimeout(() => {
             if (flippedCards[0].dataset.emoji === flippedCards[1].dataset.emoji) {
                 flippedCards[0].classList.add('matched');
                 flippedCards[1].classList.add('matched');
                 matchedPairs++;
                 document.getElementById('matches').textContent = `${matchedPairs}/8`;
-                
+
                 // Create sparkle effect on match
                 createMatchSparkles(flippedCards[0]);
                 createMatchSparkles(flippedCards[1]);
-                
+
                 if (matchedPairs === 8) {
                     clearInterval(gameTimer);
                     setTimeout(() => {
@@ -285,10 +284,10 @@ function createMatchSparkles(element) {
         sparkle.style.zIndex = '1000';
         sparkle.style.animation = `sparkle-explode 1s ease-out`;
         document.body.appendChild(sparkle);
-        
+
         setTimeout(() => sparkle.remove(), 1000);
     }
-    
+
     // Add animation if not exists
     if (!document.querySelector('#sparkle-animation')) {
         const style = document.createElement('style');
@@ -312,18 +311,18 @@ function resetMemoryGame() {
 function calculateLove() {
     const name1 = document.getElementById('name1').value.trim();
     const name2 = document.getElementById('name2').value.trim();
-    
+
     if (!name1 || !name2) {
         showCustomAlert('Please enter both names! 💕');
         return;
     }
-    
+
     // Always generate high compatibility
     const percentage = 95 + Math.floor(Math.random() * 6);
-    
+
     const gifs = ['😍', '🥰', '😘', '💑', '❤️', '💕'];
     const randomGif = gifs[Math.floor(Math.random() * gifs.length)];
-    
+
     const messages = {
         100: { title: 'Perfect Match! 💯', desc: 'You two are absolutely made for each other! The stars have aligned!' },
         99: { title: 'Almost Perfect! 💫', desc: 'An incredible match! You complete each other in every way!' },
@@ -332,15 +331,15 @@ function calculateLove() {
         96: { title: 'Wonderful Together! 💕', desc: 'Your hearts beat as one! A truly magical connection!' },
         95: { title: 'Beautiful Love! 💗', desc: 'You bring out the best in each other. Meant to be!' }
     };
-    
+
     const result = messages[percentage] || messages[95];
-    
+
     document.getElementById('resultGif').textContent = randomGif;
     document.getElementById('percentage').textContent = `${percentage}%`;
     document.getElementById('resultMessage').textContent = result.title;
     document.getElementById('resultDescription').textContent = result.desc;
     document.getElementById('loveResult').classList.add('show');
-    
+
     // Create celebration effects
     for (let i = 0; i < 30; i++) {
         setTimeout(() => {
@@ -360,88 +359,11 @@ function createSparkle() {
     sparkle.style.animation = 'fadeOut 2s ease-out';
     sparkle.style.zIndex = '1000';
     document.body.appendChild(sparkle);
-    
+
     setTimeout(() => sparkle.remove(), 2000);
 }
 
-// Puzzle Game
-let puzzleSolved = false;
 
-function initPuzzle() {
-    puzzleTiles = [1, 2, 3, 4, 5, 6, 7, 8, 0];
-    puzzleSolved = false;
-    shufflePuzzle();
-}
-
-function shufflePuzzle() {
-    puzzleSolved = false;
-    
-    // Fisher-Yates shuffle with solvability check
-    do {
-        for (let i = puzzleTiles.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [puzzleTiles[i], puzzleTiles[j]] = [puzzleTiles[j], puzzleTiles[i]];
-        }
-    } while (!isSolvable() || isSolved());
-    
-    renderPuzzle();
-}
-
-function isSolvable() {
-    let inversions = 0;
-    for (let i = 0; i < puzzleTiles.length - 1; i++) {
-        for (let j = i + 1; j < puzzleTiles.length; j++) {
-            if (puzzleTiles[i] && puzzleTiles[j] && puzzleTiles[i] > puzzleTiles[j]) {
-                inversions++;
-            }
-        }
-    }
-    return inversions % 2 === 0;
-}
-
-function isSolved() {
-    return puzzleTiles.every((num, i) => num === i + 1 || (i === 8 && num === 0));
-}
-
-function renderPuzzle() {
-    const board = document.getElementById('puzzleBoard');
-    board.innerHTML = '';
-    
-    puzzleTiles.forEach((num, index) => {
-        const tile = document.createElement('div');
-        tile.className = 'puzzle-tile' + (num === 0 ? ' empty' : '');
-        tile.textContent = num === 0 ? '' : num;
-        tile.onclick = () => moveTile(index);
-        board.appendChild(tile);
-    });
-}
-
-function moveTile(index) {
-    if (puzzleSolved) return;
-    
-    const emptyIndex = puzzleTiles.indexOf(0);
-    const validMoves = [
-        emptyIndex - 3, emptyIndex + 3,
-        emptyIndex % 3 !== 0 ? emptyIndex - 1 : -1,
-        emptyIndex % 3 !== 2 ? emptyIndex + 1 : -1
-    ];
-    
-    if (validMoves.includes(index)) {
-        [puzzleTiles[index], puzzleTiles[emptyIndex]] = [puzzleTiles[emptyIndex], puzzleTiles[index]];
-        renderPuzzle();
-        checkPuzzleSolved();
-    }
-}
-
-function checkPuzzleSolved() {
-    if (isSolved()) {
-        puzzleSolved = true;
-        setTimeout(() => {
-            showCustomAlert('🎉 Puzzle Solved! Great job!');
-            createMiniConfetti();
-        }, 300);
-    }
-}
 
 // Proposal Functions
 let noCount = 0;
@@ -510,7 +432,7 @@ function createConfetti() {
             confetti.style.top = '-50px';
             confetti.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
             document.body.appendChild(confetti);
-            
+
             setTimeout(() => confetti.remove(), 3000);
         }, i * 50);
     }
@@ -529,7 +451,7 @@ function createFireworks() {
 function createFireworkBurst(x, y) {
     const colors = ['#00ffff', '#ff006e', '#b300ff', '#39ff14', '#0066ff', '#ff0055'];
     const color = colors[Math.floor(Math.random() * colors.length)];
-    
+
     for (let i = 0; i < 12; i++) {
         const particle = document.createElement('div');
         particle.style.position = 'fixed';
@@ -542,20 +464,20 @@ function createFireworkBurst(x, y) {
         particle.style.boxShadow = `0 0 10px ${color}`;
         particle.style.pointerEvents = 'none';
         particle.style.zIndex = '1000';
-        
+
         const angle = (Math.PI * 2 * i) / 12;
         const velocity = 100 + Math.random() * 50;
         const vx = Math.cos(angle) * velocity;
         const vy = Math.sin(angle) * velocity;
-        
+
         particle.style.animation = `firework-particle 1s ease-out`;
         particle.style.setProperty('--vx', vx + 'px');
         particle.style.setProperty('--vy', vy + 'px');
-        
+
         document.body.appendChild(particle);
         setTimeout(() => particle.remove(), 1000);
     }
-    
+
     // Add animation if not exists
     if (!document.querySelector('#firework-animation')) {
         const style = document.createElement('style');
@@ -583,7 +505,7 @@ function createMiniConfetti() {
             confetti.style.animation = 'confetti-fall 2s ease-in forwards';
             confetti.style.zIndex = '1000';
             document.body.appendChild(confetti);
-            
+
             setTimeout(() => confetti.remove(), 2000);
         }, i * 50);
     }
@@ -611,7 +533,7 @@ function showCustomAlert(message) {
     `;
     alertBox.textContent = message;
     document.body.appendChild(alertBox);
-    
+
     setTimeout(() => {
         alertBox.style.animation = 'fadeOut 0.3s ease';
         setTimeout(() => alertBox.remove(), 300);
@@ -622,7 +544,7 @@ function showCustomAlert(message) {
 document.addEventListener('keydown', (e) => {
     const activePage = document.querySelector('.page.active');
     if (!activePage) return;
-    
+
     if (activePage.id === 'gallery') {
         if (e.key === 'ArrowLeft') prevSlide();
         if (e.key === 'ArrowRight') nextSlide();
@@ -645,7 +567,7 @@ document.addEventListener('touchend', (e) => {
 function handleSwipe() {
     const activePage = document.querySelector('.page.active');
     if (!activePage || activePage.id !== 'gallery') return;
-    
+
     if (touchEndX < touchStartX - 50) nextSlide();
     if (touchEndX > touchStartX + 50) prevSlide();
 }
