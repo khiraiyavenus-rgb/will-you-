@@ -963,7 +963,7 @@ body {
 .result-emojis span:nth-child(5) { animation-delay: 0.8s; }
 
 /* Puzzle Page */
-#puzzle {
+/* #puzzle {
     background: var(--bg-dark);
     flex-direction: column;
     justify-content: center;
@@ -1013,7 +1013,7 @@ body {
     border: 2px dashed rgba(255, 255, 255, 0.2);
     cursor: default;
     box-shadow: none;
-}
+} */
 
 /* Proposal Page */
 #proposal {
